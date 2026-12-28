@@ -174,13 +174,14 @@ public class App extends HttpServlet {
         }
         Tomcat server=new Tomcat();
         server.setBaseDir(new File("build/tomcat").getAbsolutePath());
-        server.setPort(8080);
-        server.getConnector().setProperty("address","127.0.0.1");
+        int port=Integer.parseInt(env("PORT","8080"));
+        server.setPort(port);
+        server.getConnector().setProperty("address","0.0.0.0");
         var context=server.addContext("",new File("build").getAbsolutePath());
         Tomcat.addServlet(context,"AcessIQ",new App());
         context.addServletMappingDecoded("/","AcessIQ");
         server.start();
-        System.out.println("AcessIQ ready at http://127.0.0.1:8080");
+        System.out.println("AcessIQ ready on port "+port);
         server.getServer().await();
     }
 }
