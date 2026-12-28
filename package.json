@@ -1,0 +1,7 @@
+{
+  "dependencies": {
+    "axe-core": "^4.10.3",
+    "ipaddr.js": "^2.2.0",
+    "playwright-core": "^1.51.1"
+  }
+}

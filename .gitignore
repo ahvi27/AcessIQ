@@ -1,0 +1,14 @@
+.env
+lib/
+build/
+target/
+node_modules/
+*.log
+.idea/
+
+.env
+node_modules/
+build/
+lib/
+target/
+*.log

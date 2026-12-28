@@ -1,0 +1,16 @@
+CREATE TABLE IF NOT EXISTS accounts (
+ email VARCHAR(190) PRIMARY KEY,
+ secret VARCHAR(255) NOT NULL,
+ admin BOOLEAN NOT NULL,
+ enabled BOOLEAN NOT NULL DEFAULT TRUE
+);
+CREATE TABLE IF NOT EXISTS audits (
+ id CHAR(36) PRIMARY KEY,
+ owner_email VARCHAR(190) NOT NULL,
+ target VARCHAR(2048) NOT NULL,
+ created_ms BIGINT NOT NULL,
+ score INT NOT NULL,
+ failed INT NOT NULL,
+ report LONGTEXT NOT NULL,
+ FOREIGN KEY (owner_email) REFERENCES accounts(email)
+);
